@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>同業科技雷達｜常見問題</title>
+<style>
+  :root {
+    --bg: #f3f5f9; --card: #ffffff; --text: #111827; --muted: #6b7280; --line: #e5e7eb;
+    --primary: #1a56db; --primary-soft: #e8effd; --chip: #f1f3f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f131a; --card: #1a202b; --text: #e8ebf1; --muted: #98a1b2; --line: #2b3342;
+      --primary: #7ea6ff; --primary-soft: #1f2c4a; --chip: #252d3b;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  a { color: var(--primary); text-decoration: none; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 12px; }
+
+  header { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
+  header .wrap { padding-top: 10px; padding-bottom: 10px; }
+  .titlerow { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  h1 { margin: 0; font-size: 18px; }
+  .back { flex: none; padding: 6px 0; font-size: 14px; }
+  nav { display: flex; gap: 8px; margin-top: 8px; }
+  nav a { padding: 6px 14px; border-radius: 999px; background: var(--chip); color: var(--text); font-size: 14px; }
+  nav a:active { background: var(--primary-soft); color: var(--primary); }
+
+  main.wrap { padding-bottom: 32px; }
+  section { scroll-margin-top: 104px; }
+  h2 { margin: 20px 0 4px; font-size: 14px; color: var(--muted); }
+  details { margin: 10px 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            min-height: 52px; padding: 12px 14px; font-weight: 700; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "＋"; flex: none; color: var(--primary); font-weight: 400; }
+  details[open] summary::after { content: "－"; }
+  .answer { padding: 10px 14px 14px; border-top: 1px solid var(--line); }
+  .answer p { margin: 0; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; margin: 0; }
+  dt { align-self: start; width: 28px; border-radius: 6px; color: #ffffff; font-weight: 700; text-align: center; }
+  dd { margin: 0; }
+  .high { background: #dc2626; }
+  .mid { background: #b45309; }
+  .low { background: #6b7280; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="titlerow">
+      <h1>常見問題</h1>
+      <a class="back" href="./">← 返回新聞</a>
+    </div>
+    <nav aria-label="分類">
+      <a href="#line">LINE 推播</a>
+      <a href="#web">網頁查詢</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="line">
+    <h2>LINE 推播</h2>
+    <details>
+      <summary>同業科技雷達推播什麼？</summary>
+      <div class="answer"><p>金融同業的 AI 與技術新聞摘要。</p></div>
+    </details>
+    <details>
+      <summary>追蹤哪些機構？</summary>
+      <div class="answer"><p>13 家金控，加上彰化銀行、LINE Bank、將來銀行。</p></div>
+    </details>
+    <details>
+      <summary>高、中、低怎麼分？</summary>
+      <div class="answer">
+        <dl>
+          <dt class="high">高</dt><dd>同業技術正式上線或規模化導入、首家或領先應用、技術監理新規</dd>
+          <dt class="mid">中</dt><dd>試辦、合作投資、技術組織或策略宣示、重大非技術事件</dd>
+          <dt class="low">低</dt><dd>財報、公益、行銷等</dd>
+        </dl>
+      </div>
+    </details>
+    <details>
+      <summary>哪些會推播？</summary>
+      <div class="answer"><p>只推播「高」和「中」；低關注的新聞可在<a href="./">網頁</a>查到。</p></div>
+    </details>
+    <details>
+      <summary>卡片上的「🔍」是什麼？</summary>
+      <div class="answer"><p>搜到這則新聞所用的搜尋字串。</p></div>
+    </details>
+    <details>
+      <summary>摘要是誰寫的？</summary>
+      <div class="answer"><p>由 AI 產生，內容請以原文為準。</p></div>
+    </details>
+  </section>
+
+  <section id="web">
+    <h2>網頁查詢</h2>
+    <details>
+      <summary>網頁和 LINE 推播有什麼不同？</summary>
+      <div class="answer"><p>網頁收錄的新聞包含低關注者，只列出標題、分類與原文連結，沒有摘要。</p></div>
+    </details>
+    <details>
+      <summary>怎麼篩選？</summary>
+      <div class="answer"><p>金控為單選；技術和類別可複選；不同類的條件需同時符合。</p></div>
+    </details>
+    <details>
+      <summary>搜尋會找哪些內容？</summary>
+      <div class="answer"><p>只比對新聞標題。</p></div>
+    </details>
+  </section>
+</main>
+</body>
+</html>
