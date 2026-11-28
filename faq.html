@@ -43,6 +43,7 @@
   details[open] summary::after { content: "－"; }
   .answer { padding: 10px 14px 14px; border-top: 1px solid var(--line); }
   .answer p { margin: 0; }
+  .answer p + p { margin-top: 10px; }
   dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; margin: 0; }
   dt { align-self: start; width: 28px; border-radius: 6px; color: #ffffff; font-weight: 700; text-align: center; }
   dd { margin: 0; }
@@ -104,7 +105,10 @@
     <h2>網頁查詢</h2>
     <details>
       <summary>網頁和 LINE 推播有什麼不同？</summary>
-      <div class="answer"><p>網頁收錄的新聞包含低關注者，只列出標題、分類與原文連結，沒有摘要。</p></div>
+      <div class="answer">
+        <p><strong>LINE 推播</strong>：主動發送「高」「中」關注的新聞，附 AI 摘要與分析，適合快速掌握重點。</p>
+        <p><strong>網頁查詢</strong>：收錄高、中、低關注的新聞，可依金控、技術、日期篩選或搜尋標題。只列標題、分類與原文連結，不含摘要。</p>
+      </div>
     </details>
     <details>
       <summary>怎麼篩選？</summary>
