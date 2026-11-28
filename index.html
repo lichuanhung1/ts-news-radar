@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>同業科技雷達｜新聞搜尋</title>
+<base target="_blank">
+<style>
+  :root {
+    --bg: #f3f5f9; --card: #ffffff; --text: #111827; --muted: #6b7280; --line: #e5e7eb;
+    --primary: #1a56db; --primary-soft: #e8effd; --chip: #f1f3f7; --shade: rgba(17, 24, 39, .45);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f131a; --card: #1a202b; --text: #e8ebf1; --muted: #98a1b2; --line: #2b3342;
+      --primary: #7ea6ff; --primary-soft: #1f2c4a; --chip: #252d3b; --shade: rgba(0, 0, 0, .65);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.5 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 12px; }
+
+  header { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
+  header .wrap { padding-top: 10px; padding-bottom: 10px; }
+  .titlerow { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  h1 { margin: 0; font-size: 18px; }
+  input[type=search], input[type=date] {
+    width: 100%; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid var(--line);
+    border-radius: 10px; background: var(--bg); }
+  .filterbtn { flex: none; height: 44px; padding: 0 14px; border: 0; border-radius: 10px;
+               background: var(--primary); color: var(--card); font-weight: 700; }
+  .row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .row-label { flex: none; color: var(--muted); font-size: 13px; }
+  .quick { flex: 1; display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .quick .chip { padding-left: 12px; padding-right: 12px; }
+
+  .chip { flex: none; min-height: 36px; padding: 4px 14px; border: 1px solid transparent;
+          border-radius: 999px; background: var(--chip); font-size: 14px; white-space: nowrap; }
+  .chip[aria-pressed=true] { background: var(--primary-soft); border-color: var(--primary);
+                             color: var(--primary); font-weight: 700; }
+  .chip small { margin-left: 4px; color: var(--muted); font-weight: 400; }
+
+  .status { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            padding: 12px 0 4px; color: var(--muted); font-size: 14px; }
+  .link { border: 0; background: none; color: var(--primary); padding: 6px 0; font-size: 14px; }
+  .active { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 4px; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  .card { display: block; margin: 10px 0; padding: 14px; background: var(--card); border: 1px solid var(--line);
+          border-radius: 12px; text-decoration: none; color: inherit; }
+  .card:active { background: var(--primary-soft); }
+  .date { color: var(--muted); font-size: 13px; }
+  .title { margin: 4px 0 8px; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { padding: 1px 8px; border-radius: 6px; background: var(--chip); font-size: 12px; }
+  .tag.bank { background: var(--primary-soft); color: var(--primary); }
+  .more { display: block; width: 100%; height: 46px; margin: 12px 0; border: 1px solid var(--line);
+          border-radius: 10px; background: var(--card); }
+  .empty { padding: 48px 12px; text-align: center; color: var(--muted); }
+  footer { padding: 12px 0 32px; text-align: center; color: var(--muted); font-size: 12px; }
+
+  .shade { position: fixed; inset: 0; z-index: 10; background: var(--shade); }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 11; display: flex; flex-direction: column;
+           max-width: 640px; max-height: 85vh; margin: 0 auto; background: var(--card); border-radius: 18px 18px 0 0; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px;
+                border-bottom: 1px solid var(--line); }
+  .sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 16px; }
+  .sheet h2 { margin: 16px 0 8px; font-size: 14px; color: var(--muted); }
+  .group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .range { display: flex; align-items: center; gap: 8px; }
+  .sheet-foot { display: flex; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+                border-top: 1px solid var(--line); }
+  .sheet-foot button { height: 46px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+  .sheet-foot .clear { flex: 1; }
+  .sheet-foot .apply { flex: 2; border: 0; background: var(--primary); color: var(--card); font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="titlerow">
+      <h1>同業科技雷達</h1>
+      <button id="toggle" class="link" type="button" aria-expanded="false" aria-controls="extra">展開篩選 ▾</button>
+    </div>
+    <div class="row">
+      <span class="row-label">金控</span>
+      <div id="quick-banks" class="quick" role="group" aria-label="金控"></div>
+    </div>
+    <div id="extra" hidden>
+      <div class="row">
+        <span class="row-label">技術</span>
+        <div id="quick-techs" class="quick" role="group" aria-label="技術類別"></div>
+      </div>
+      <div class="row">
+        <span class="row-label">日期</span>
+        <div id="quick" class="quick" role="group" aria-label="發布時間"></div>
+      </div>
+      <div class="row">
+        <input id="q" type="search" placeholder="搜尋標題關鍵字" aria-label="搜尋標題關鍵字" autocomplete="off">
+        <button id="open" class="filterbtn" type="button">更多條件</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="status">
+    <span id="count" aria-live="polite">載入中…</span>
+    <button id="reset" class="link" type="button" hidden>清除條件</button>
+  </div>
+  <div id="active" class="active"></div>
+  <ul id="list"></ul>
+  <div id="empty" class="empty" hidden></div>
+  <button id="more" class="more" type="button" hidden>載入更多</button>
+  <footer>分類與摘要由 AI 產生，內容請以原文為準</footer>
+</main>
+
+<div id="shade" class="shade" hidden></div>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="篩選條件" hidden>
+  <div class="sheet-head">
+    <strong>篩選條件</strong>
+    <button id="close" class="link" type="button">關閉</button>
+  </div>
+  <div class="sheet-body">
+    <h2>發布時間（自訂區間）</h2>
+    <div class="range">
+      <input id="from" type="date" aria-label="起始日期">
+      <span>～</span>
+      <input id="to" type="date" aria-label="結束日期">
+    </div>
+    <h2>動態類別</h2><div id="g-type" class="group"></div>
+    <h2>技術類別</h2><div id="g-techs" class="group"></div>
+    <h2>同業（單選）</h2><div id="g-banks" class="group"></div>
+  </div>
+  <div class="sheet-foot">
+    <button id="clear" class="clear" type="button">清除</button>
+    <button id="apply" class="apply" type="button">查看結果</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Apps Script 網頁應用程式網址（結尾 /exec）
+  var API_URL = '';
+  var PAGE = 30;
+  var RANGES = [['all', '全部'], ['1', '今天'], ['3', '近3天'], ['7', '近7天'], ['30', '近30天']];
+  var FIELDS = ['type', 'techs', 'banks'];
+  // 上方快速篩選：[按鈕文字, 試算表中的值]。TOP_TECHS 需與 Python 程式的 TECH_TAGS 名稱一致
+  var TOP_BANKS = [['國泰', '國泰金'], ['富邦', '富邦金'], ['中信', '中信金'], ['玉山', '玉山金']];
+  var TOP_TECHS = ['AI', '雲端', '系統與數據', '區塊鏈與數位資產', '金融科技'].map(function (v) { return [v, v]; });
+  var TOP = { banks: TOP_BANKS, techs: TOP_TECHS };
+  // 早期資料的同業舊寫法，載入時併入現行名稱
+  var BANK_ALIAS = { '國泰': '國泰金', '富邦': '富邦金', '中信': '中信金', '玉山': '玉山金', '永豐': '永豐金',
+    '元大': '元大金', '兆豐': '兆豐金', '凱基': '凱基金', '第一': '第一金', '合庫': '合庫金', '華南': '華南金',
+    '彰銀': '彰化銀行' };
+  var all = [];
+  var shown = PAGE;
+  var expanded = false;   // 篩選區預設收起，只顯示金控
+  var state = { q: '', range: 'all', from: '', to: '', type: new Set(), techs: new Set(), banks: new Set() };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function chip(label, pressed, onClick, count) {
+    var b = el('button', 'chip', label);
+    b.type = 'button';
+    if (pressed !== null) b.setAttribute('aria-pressed', String(pressed));
+    if (count !== undefined) b.appendChild(el('small', '', String(count)));
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function valuesOf(item, field) {
+    return field === 'type' ? (item.type ? [item.type] : []) : item[field];
+  }
+
+  // 以台北時間計算日期，回傳 yyyy-mm-dd
+  function taipeiDate(daysAgo) {
+    var d = new Date(Date.now() + 8 * 3600000 - daysAgo * 86400000);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function dateBounds() {
+    if (state.range === 'custom') return [state.from, state.to];
+    if (state.range === 'all') return ['', ''];
+    return [taipeiDate(Number(state.range) - 1), ''];
+  }
+
+  function filtered() {
+    var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    var bounds = dateBounds();
+    return all.filter(function (it) {
+      var day = it.date.slice(0, 10).replace(/\//g, '-');
+      if (bounds[0] && day < bounds[0]) return false;
+      if (bounds[1] && (!day || day > bounds[1])) return false;
+      var title = it.title.toLowerCase();
+      if (!terms.every(function (t) { return title.indexOf(t) >= 0; })) return false;
+      // 同一類別內任選其一即可（OR），不同類別需同時符合（AND）
+      return FIELDS.every(function (f) {
+        return !state[f].size || valuesOf(it, f).some(function (v) { return state[f].has(v); });
+      });
+    });
+  }
+
+  function update() {
+    shown = PAGE;
+    render();
+  }
+
+  function toggle(field, value) {
+    var wasSelected = state[field].has(value);
+    if (field === 'banks') state.banks.clear();   // 金控／同業為單選，其他類別可複選
+    if (wasSelected) state[field].delete(value); else state[field].add(value);
+    update();
+  }
+
+  function setRange(range) {
+    state.range = range;
+    if (range !== 'custom') { state.from = state.to = ''; $('from').value = $('to').value = ''; }
+    update();
+  }
+
+  function reset() {
+    state.q = ''; $('q').value = '';
+    FIELDS.forEach(function (f) { state[f].clear(); });
+    setRange('all');
+  }
+
+  function renderControls() {
+    $('quick').replaceChildren.apply($('quick'), RANGES.map(function (r) {
+      return chip(r[1], state.range === r[0], function () { setRange(r[0]); });
+    }));
+    // 與篩選面板共用同一份選取狀態；再點一次取消
+    Object.keys(TOP).forEach(function (f) {
+      var box = $('quick-' + f);
+      box.replaceChildren.apply(box, TOP[f].map(function (pair) {
+        return chip(pair[0], state[f].has(pair[1]), function () { toggle(f, pair[1]); });
+      }));
+    });
+    FIELDS.forEach(function (f) {
+      var counts = new Map();
+      all.forEach(function (it) {
+        valuesOf(it, f).forEach(function (v) { counts.set(v, (counts.get(v) || 0) + 1); });
+      });
+      var names = Array.from(counts.keys()).sort(function (a, b) { return counts.get(b) - counts.get(a); });
+      var box = $('g-' + f);
+      box.replaceChildren.apply(box, names.map(function (v) {
+        return chip(v, state[f].has(v), function () { toggle(f, v); }, counts.get(v));
+      }));
+      if (!names.length) box.appendChild(el('span', 'date', '目前沒有資料'));
+    });
+  }
+
+  function renderActive() {
+    var chips = [];
+    if (state.range === 'custom') {
+      chips.push(chip((state.from || '最早') + ' ～ ' + (state.to || '最新') + ' ✕', null,
+        function () { setRange('all'); }));
+    }
+    var panelOnly = chips.length;   // 只能在「更多條件」面板設定的條件數
+    // 只列出目前畫面上看不到的條件，避免重複顯示（收起時只看得到金控按鈕）
+    FIELDS.forEach(function (f) {
+      state[f].forEach(function (v) {
+        var inTop = (TOP[f] || []).some(function (pair) { return pair[1] === v; });
+        if (!inTop) panelOnly++;
+        if (inTop && (expanded || f === 'banks')) return;
+        chips.push(chip(v + ' ✕', null, function () { toggle(f, v); }));
+      });
+    });
+    if (!expanded) {
+      RANGES.forEach(function (r) {
+        if (r[0] !== 'all' && r[0] === state.range) {
+          chips.push(chip(r[1] + ' ✕', null, function () { setRange('all'); }));
+        }
+      });
+      if (state.q) {
+        chips.push(chip('「' + state.q + '」 ✕', null, function () { state.q = $('q').value = ''; update(); }));
+      }
+    }
+    $('active').replaceChildren.apply($('active'), chips);
+    $('open').textContent = panelOnly ? '更多條件 ' + panelOnly : '更多條件';
+    $('extra').hidden = !expanded;
+    $('toggle').textContent = expanded ? '收起篩選 ▴' : '展開篩選 ▾';
+    $('toggle').setAttribute('aria-expanded', String(expanded));
+    var selected = FIELDS.some(function (f) { return state[f].size; });
+    $('reset').hidden = !(selected || state.q || state.range !== 'all');
+  }
+
+  function card(it) {
+    var li = el('li');
+    var a = el('a', 'card');
+    if (/^https?:\/\//i.test(it.url)) a.href = it.url;
+    a.rel = 'noopener noreferrer';
+    a.appendChild(el('div', 'date', it.date || '時間未知'));
+    a.appendChild(el('div', 'title', it.title));
+    var tags = el('div', 'tags');
+    it.banks.forEach(function (v) { tags.appendChild(el('span', 'tag bank', v)); });
+    if (it.type) tags.appendChild(el('span', 'tag', it.type));
+    it.techs.forEach(function (v) { tags.appendChild(el('span', 'tag', v)); });
+    a.appendChild(tags);
+    li.appendChild(a);
+    return li;
+  }
+
+  function render() {
+    var result = filtered();
+    renderControls();
+    renderActive();
+    $('count').textContent = '共 ' + result.length + ' 則';
+    $('apply').textContent = '查看 ' + result.length + ' 則';
+    $('list').replaceChildren.apply($('list'), result.slice(0, shown).map(card));
+    $('empty').hidden = result.length > 0;
+    $('empty').textContent = all.length ? '沒有符合條件的新聞，請放寬篩選條件' : '目前還沒有新聞';
+    $('more').hidden = result.length <= shown;
+  }
+
+  function showSheet(open) {
+    $('sheet').hidden = $('shade').hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  $('q').addEventListener('input', function () { state.q = this.value.trim(); update(); });
+  ['from', 'to'].forEach(function (id) {
+    $(id).addEventListener('change', function () {
+      state[id] = this.value;
+      state.range = state.from || state.to ? 'custom' : 'all';
+      update();
+    });
+  });
+  $('toggle').addEventListener('click', function () { expanded = !expanded; render(); });
+  $('open').addEventListener('click', function () { showSheet(true); });
+  ['close', 'apply', 'shade'].forEach(function (id) {
+    $(id).addEventListener('click', function () { showSheet(false); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') showSheet(false); });
+  $('clear').addEventListener('click', reset);
+  $('reset').addEventListener('click', reset);
+  $('more').addEventListener('click', function () { shown += PAGE; render(); });
+
+  function showError(message, canRetry) {
+    $('count').textContent = '';
+    $('empty').hidden = false;
+    $('empty').textContent = message;
+    if (!canRetry) return;
+    var retry = el('button', 'more', '重新載入');
+    retry.type = 'button';
+    retry.addEventListener('click', load);
+    $('empty').appendChild(retry);
+  }
+
+  function load() {
+    $('count').textContent = '載入中…';
+    $('empty').hidden = true;
+    if (!API_URL) { showError('尚未設定資料來源網址（API_URL）', false); return; }
+    var abort = new AbortController();
+    var timer = setTimeout(function () { abort.abort(); }, 30000);
+    // 不加自訂標頭，避免觸發 Apps Script 不支援的 CORS 預檢請求
+    fetch(API_URL, { signal: abort.signal, credentials: 'omit' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data.ok) throw new Error(data.error || '資料讀取失敗');
+        all = data.items.map(function (it) {
+          it.banks = Array.from(new Set(it.banks.map(function (b) { return BANK_ALIAS[b] || b; })));
+          return it;
+        });
+        render();
+      })
+      .catch(function (err) {
+        console.error(err);
+        showError('資料載入失敗，請稍後再試', true);
+      })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>
