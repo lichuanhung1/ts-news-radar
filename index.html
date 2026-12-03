@@ -134,7 +134,8 @@
     </div>
     <h2>動態類別</h2><div id="g-type" class="group"></div>
     <h2>技術類別</h2><div id="g-techs" class="group"></div>
-    <h2>同業（單選）</h2><div id="g-banks" class="group"></div>
+    <h2>國內同業（單選）</h2><div id="g-banks" class="group"></div>
+    <h2>國外銀行（與國內同業合併單選）</h2><div id="g-banks-foreign" class="group"></div>
   </div>
   <div class="sheet-foot">
     <button id="clear" class="clear" type="button">清除</button>
@@ -253,11 +254,23 @@
         valuesOf(it, f).forEach(function (v) { counts.set(v, (counts.get(v) || 0) + 1); });
       });
       var names = Array.from(counts.keys()).sort(function (a, b) { return counts.get(b) - counts.get(a); });
-      var box = $('g-' + f);
-      box.replaceChildren.apply(box, names.map(function (v) {
-        return chip(v, state[f].has(v), function () { toggle(f, v); }, counts.get(v));
-      }));
-      if (!names.length) box.appendChild(el('span', 'date', '目前沒有資料'));
+      var groups = [['g-' + f, names]];
+      if (f === 'banks') {
+        // 同業標籤含「國外」的新聞，其銀行名稱都歸為國外銀行（不必在網頁另外維護國外名單）
+        var foreign = new Set();
+        all.forEach(function (it) {
+          if (it.banks.indexOf('國外') >= 0) it.banks.forEach(function (b) { foreign.add(b); });
+        });
+        groups = [['g-banks', names.filter(function (v) { return !foreign.has(v); })],
+                  ['g-banks-foreign', names.filter(function (v) { return foreign.has(v); })]];
+      }
+      groups.forEach(function (g) {
+        var box = $(g[0]);
+        box.replaceChildren.apply(box, g[1].map(function (v) {
+          return chip(v, state[f].has(v), function () { toggle(f, v); }, counts.get(v));
+        }));
+        if (!g[1].length) box.appendChild(el('span', 'date', '目前沒有資料'));
+      });
     });
   }
 
