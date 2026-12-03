@@ -150,7 +150,8 @@
   var RANGES = [['all', '全部'], ['1', '今天'], ['3', '近3天'], ['7', '近7天'], ['30', '近30天']];
   var FIELDS = ['type', 'techs', 'banks'];
   // 上方快速篩選：[按鈕文字, 試算表中的值]。TOP_TECHS 需與 Python 程式的 TECH_TAGS 名稱一致
-  var TOP_BANKS = [['國泰', '國泰金'], ['富邦', '富邦金'], ['中信', '中信金'], ['玉山', '玉山金']];
+  // 「國外」為國外銀行標竿新聞（Python 的 FOREIGN_BANKS 另列各銀行名稱，於下方同業清單中篩選）
+  var TOP_BANKS = [['國泰', '國泰金'], ['富邦', '富邦金'], ['中信', '中信金'], ['玉山', '玉山金'], ['國外', '國外']];
   var TOP_TECHS = ['AI', '雲端', '系統與數據', '區塊鏈與數位資產', '金融科技'].map(function (v) { return [v, v]; });
   var TOP = { banks: TOP_BANKS, techs: TOP_TECHS };
   // 早期資料的同業舊寫法，載入時併入現行名稱
