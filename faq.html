@@ -44,6 +44,9 @@
   .answer { padding: 10px 14px 14px; border-top: 1px solid var(--line); }
   .answer p { margin: 0; }
   .answer p + p { margin-top: 10px; }
+  .answer ul { margin: 6px 0 0; padding-left: 1.3em; }
+  .answer li + li { margin-top: 4px; }
+  .answer ul + p { margin-top: 10px; }
   dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; margin: 0; }
   dt { align-self: start; width: 28px; border-radius: 6px; color: #ffffff; font-weight: 700; text-align: center; }
   dd { margin: 0; }
@@ -57,25 +60,32 @@
   <div class="wrap">
     <div class="titlerow">
       <h1>常見問題</h1>
-      <a class="back" href="./">← 返回新聞</a>
+      <a class="back" href="./">← 返回查新聞</a>
     </div>
     <nav aria-label="分類">
-      <a href="#line">LINE 推播</a>
-      <a href="#web">網頁查詢</a>
+      <a href="#line">LINE推播</a>
+      <a href="#web">查新聞</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
   <section id="line">
-    <h2>LINE 推播</h2>
+    <h2>LINE推播</h2>
     <details>
       <summary>同業科技雷達推播什麼？</summary>
-      <div class="answer"><p>金融同業的 AI 與技術新聞摘要。</p></div>
+      <div class="answer">
+        <p>整理過去 3 天國內金控、銀行與國外標竿銀行在 AI、數位通路、雲端、金融科技、監理科技等技術上的新聞，經 AI 摘要後推播。</p>
+        <p>每次推播是一則可左右滑動的卡片訊息：第一張是總覽，列出各則新聞的關注程度與標題；後面每張卡片是一則新聞，包含關注程度、動態類別、重點、同業意涵、對我方啟示，以及「閱讀原文」按鈕。</p>
+        <p>當次沒有需要推播的新聞時，會改發一張說明卡，並附上新聞庫中近 30 天的重要新聞（最多 5 則）供參考。</p>
+      </div>
     </details>
     <details>
       <summary>追蹤哪些機構？</summary>
-      <div class="answer"><p>13 家金控，加上彰化銀行、LINE Bank、將來銀行。</p></div>
+      <div class="answer">
+        <p>國內：13 家金控（國泰金、富邦金、中信金、玉山金、元大金、兆豐金、永豐金、凱基金、第一金、華南金、合庫金、國票金、臺灣金控），加上彰化銀行、LINE Bank、將來銀行。各金控旗下的銀行、人壽、證券等子公司也一併追蹤。</p>
+        <p>國外：另追蹤 22 家創新科技標竿銀行，詳見下一題。</p>
+      </div>
     </details>
     <details>
       <summary>國外銀行也追蹤嗎？</summary>
@@ -97,20 +107,37 @@
     </details>
     <details>
       <summary>哪些會推播？</summary>
-      <div class="answer"><p>只推播「高」和「中」，而且必須取得新聞全文；只依標題或摘要產生的新聞，以及低關注的新聞，都可在<a href="./">網頁</a>查到。</p></div>
+      <div class="answer">
+        <p>同時符合以下條件的新聞才會推播：</p>
+        <ul>
+          <li>關注程度為「高」或「中」。</li>
+          <li>有取得新聞全文。只依標題或摘要產生的新聞內容不完整，不推播；之後若取得全文，會再推播。</li>
+          <li>先前沒有推播過。同一則新聞不會重複推播。</li>
+        </ul>
+        <p>每次最多推播 11 則，其中國外新聞最多 3 則；排序時 AI 相關新聞優先。</p>
+        <p>沒有推播的新聞（低關注、未取得全文）仍會收錄，可在<a href="./">查新聞</a>網頁查到。</p>
+      </div>
     </details>
     <details>
       <summary>卡片上的「🔍」是什麼？</summary>
-      <div class="answer"><p>搜到這則新聞所用的搜尋字串。</p></div>
+      <div class="answer">
+        <p>這則新聞是用哪個搜尋字串在 Google 新聞找到的。</p>
+        <p>每家追蹤機構各有一組搜尋字串，由機構名稱（含子公司）加上技術關鍵字組成，例如「(國泰金 OR 國泰世華 …) (AI OR 生成式AI OR 雲端 OR 金融科技 OR 核心系統)」。國外銀行使用英文搜尋字串。</p>
+        <p>從搜尋字串可以看出這則新聞是因為追蹤哪一家機構而被收錄。</p>
+      </div>
     </details>
     <details>
       <summary>摘要是誰寫的？</summary>
-      <div class="answer"><p>由 AI 產生，內容請以原文為準。</p></div>
+      <div class="answer">
+        <p>由 AI（Anthropic Claude）閱讀新聞全文後產生，沒有經過人工審閱。</p>
+        <p>「重點」只取自原文，數字不改寫；「同業意涵」與「對我方啟示」是 AI 的分析，屬於推測的內容會標註「可能／推測」及依據。</p>
+        <p>AI 仍可能誤讀或遺漏，內容請以原文為準，重要判斷前請點「閱讀原文」確認。</p>
+      </div>
     </details>
   </section>
 
   <section id="web">
-    <h2>網頁查詢</h2>
+    <h2>查新聞</h2>
     <details>
       <summary>網頁和 LINE 推播有什麼不同？</summary>
       <div class="answer">
@@ -120,11 +147,30 @@
     </details>
     <details>
       <summary>怎麼篩選？</summary>
-      <div class="answer"><p>金控為單選；技術和類別可複選；不同類的條件需同時符合。</p></div>
+      <div class="answer">
+        <p>頁面上方可快速篩選：</p>
+        <ul>
+          <li><strong>金控</strong>：國泰、富邦、中信、玉山，以及「國外」（所有國外銀行的新聞）。</li>
+          <li><strong>技術</strong>：AI、雲端、系統與數據、區塊鏈與數位資產、金融科技。</li>
+          <li><strong>日期</strong>：全部、今天、近 3 天、近 7 天、近 30 天。</li>
+        </ul>
+        <p>點「更多條件」可設定自訂發布時間區間、動態類別、技術類別，以及完整的國內同業與國外銀行清單。</p>
+        <p>選取規則：</p>
+        <ul>
+          <li>同業（含國內與國外）一次只能選一個。</li>
+          <li>技術類別與動態類別可複選，同一類選多個時，符合其中任一即可。</li>
+          <li>不同類的條件需同時符合，例如選「國泰」加「AI」，只會列出國泰的 AI 新聞。</li>
+        </ul>
+        <p>再點一次已選的條件即可取消，或按「清除條件」全部清除。</p>
+      </div>
     </details>
     <details>
       <summary>搜尋會找哪些內容？</summary>
-      <div class="answer"><p>只比對新聞標題。</p></div>
+      <div class="answer">
+        <p>只比對新聞標題，不搜尋摘要或內文。英文不分大小寫。</p>
+        <p>輸入多個關鍵字時以空白分隔，標題需同時包含所有關鍵字，例如「國泰 AI」。</p>
+        <p>搜尋範圍是網頁收錄的最新 2000 則新聞。新推播的新聞約 10 分鐘內會出現在網頁上。</p>
+      </div>
     </details>
   </section>
 </main>
